@@ -18,3 +18,24 @@ cat /output/entry.txt
 ```
 
 The program is deterministic: every run writes the exact same 111 characters.
+
+## Why this date
+
+19 January 2038 at 03:14:07 UTC is the real moment signed 32-bit Unix time
+overflows and wraps back to 1901 — the Y2K38 problem. The date is not picked
+at random: it *is* the cause of the joke, so the date and the reason read as
+one idea instead of two unrelated halves. Other candidates considered and
+dropped: a Valentine's Day ghosting by the Sun (funny, but ghosting is a
+well-worn trope), an April Fools' prank by the universe (too guessable for
+1 April), and a Pi Day last-digit-of-pi ending (the punch lands softer).
+
+## Verification
+
+```sh
+node main.ts && cp /output/entry.txt /tmp/run1.txt
+node main.ts && diff /tmp/run1.txt /output/entry.txt   # no output: identical
+wc -c /output/entry.txt   # 111, inside the 1–200 character gate
+```
+
+Built with Muse for the make.fun bounty
+"The End Is Nigh: Funniest Doomsday Prediction".
